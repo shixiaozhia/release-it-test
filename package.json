@@ -1,9 +1,38 @@
 {
+  "name": "release-it-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "mkdir dist && echo 'console.log(\"Hello v${npm_package_version}\")' > dist/bundle.js",
+    "test": "echo \"Error: no test specified\" && exit 0",
+    "release": "release-it"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "devDependencies": {
     "@release-it/conventional-changelog": "^10.0.1",
     "release-it": "^19.0.4"
   },
-  "scripts": {
-    "release": "release-it"
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release v${version}",
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": false
+    },
+    "hooks": {
+      "before:init": "npm test",
+      "after:bump": "npm run build",
+      "after:release": "echo '发布成功！版本: ${version}'"
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": "angular",
+        "infile": "CHANGELOG.md"
+      }
+    }
   }
 }
